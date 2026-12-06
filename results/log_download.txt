@@ -1,0 +1,90 @@
+
+added 23 packages in 2s
+
+1 package is looking for funding
+  run `npm fund` for details
+Downloading Chrome for Testing 156.0.8078.4 (playwright chromium v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-linux64.zip
+|                                                                                |   0% of 191.1 MiB
+|■■■■■■■■                                                                        |  10% of 191.1 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.1 MiB
+Chrome for Testing 156.0.8078.4 (playwright chromium v1248) downloaded to /home/runner/.cache/ms-playwright/chromium-1248
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+----------------------------------------------------
+----------------------------------------------------
+√ File saved: data/usdjpy_bid.csv (9.88 MB)
+
+Download time: 57.1s
+
+----------------------------------------------------
+----------------------------------------------------
+√ File saved: data/usdjpy_ask.csv (9.87 MB)
+
+Download time: 57.0s
+
+----------------------------------------------------
+----------------------------------------------------
+√ File saved: data/eurusd_bid.csv (9.88 MB)
+
+Download time: 57.1s
+
+----------------------------------------------------
+----------------------------------------------------
+√ File saved: data/eurusd_ask.csv (9.86 MB)
+
+Download time: 57.8s
+
+total 40452
+drwxr-xr-x 2 runner runner     4096 Dec  6 19:24 .
+drwxr-xr-x 6 runner runner     4096 Dec  6 19:20 ..
+-rw-r--r-- 1 runner runner 10337759 Dec  6 19:24 eurusd_ask.csv
+-rw-r--r-- 1 runner runner 10363186 Dec  6 19:23 eurusd_bid.csv
+-rw-r--r-- 1 runner runner 10346230 Dec  6 19:22 usdjpy_ask.csv
+-rw-r--r-- 1 runner runner 10362164 Dec  6 19:21 usdjpy_bid.csv
++ for f in data/*.csv
+++ wc -l
+++ head -2 data/eurusd_ask.csv
+++ tail -1
+++ tail -1 data/eurusd_ask.csv
++ echo 'data/eurusd_ask.csv: 227281 lines; head: 1780272000000,1.16487,1.1649,1.16478,1.16484; tail: 1796421540000,1.08283,1.08287,1.08271,1.08279'
+data/eurusd_ask.csv: 227281 lines; head: 1780272000000,1.16487,1.1649,1.16478,1.16484; tail: 1796421540000,1.08283,1.08287,1.08271,1.08279
++ for f in data/*.csv
+++ wc -l
+++ head -2 data/eurusd_bid.csv
+++ tail -1
+++ tail -1 data/eurusd_bid.csv
++ echo 'data/eurusd_bid.csv: 227280 lines; head: 1780272000000,1.16486,1.16486,1.16473,1.16478; tail: 1796421540000,1.08272,1.08274,1.08257,1.08258'
+data/eurusd_bid.csv: 227280 lines; head: 1780272000000,1.16486,1.16486,1.16473,1.16478; tail: 1796421540000,1.08272,1.08274,1.08257,1.08258
++ for f in data/*.csv
+++ wc -l
+++ head -2 data/usdjpy_ask.csv
+++ tail -1
+++ tail -1 data/usdjpy_ask.csv
++ echo 'data/usdjpy_ask.csv: 227281 lines; head: 1780272000000,159.364,159.391,159.364,159.389; tail: 1796421540000,160.733,160.788,160.718,160.788'
+data/usdjpy_ask.csv: 227281 lines; head: 1780272000000,159.364,159.391,159.364,159.389; tail: 1796421540000,160.733,160.788,160.718,160.788
++ for f in data/*.csv
+++ wc -l
+++ head -2 data/usdjpy_bid.csv
+++ tail -1
+++ tail -1 data/usdjpy_bid.csv
++ echo 'data/usdjpy_bid.csv: 227281 lines; head: 1780272000000,159.36,159.383,159.36,159.383; tail: 1796421540000,160.695,160.726,160.681,160.682'
+data/usdjpy_bid.csv: 227281 lines; head: 1780272000000,159.36,159.383,159.36,159.383; tail: 1796421540000,160.695,160.726,160.681,160.682
