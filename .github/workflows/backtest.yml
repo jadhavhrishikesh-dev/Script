@@ -1,0 +1,45 @@
+name: gotobi-backtest
+on:
+  push:
+    branches: [backtest]
+    paths: ['backtest.py', '.github/workflows/backtest.yml', 'run.txt']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Download data
+        continue-on-error: true
+        run: |
+          set -x
+          mkdir -p data results
+          npm i -g dukascopy-node@1.52.0 > results/log_download.txt 2>&1
+          npx dukascopy-node --install-browser >> results/log_download.txt 2>&1 || true
+          for sym in usdjpy eurusd; do
+            for p in bid ask; do
+              npx dukascopy-node -i $sym -from 2026-06-01 -to 2026-12-06 -t m1 -p $p -f csv \
+                -dir data -fn ${sym}_${p} -r 5 -rp 3000 -bs 5 -bp 1500 -s >> results/log_download.txt 2>&1 || echo "FAILED $sym $p" >> results/log_download.txt
+            done
+          done
+          ls -la data >> results/log_download.txt 2>&1
+          for f in data/*.csv; do echo "$f: $(wc -l < $f) lines; head: $(head -2 $f | tail -1); tail: $(tail -1 $f)"; done >> results/log_download.txt 2>&1
+      - name: Backtest
+        continue-on-error: true
+        run: |
+          pip install pandas numpy matplotlib > /dev/null
+          python backtest.py > results/log_backtest.txt 2>&1
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "backtest-bot"
+          git config user.email "backtest-bot@users.noreply.github.com"
+          git add results
+          git commit -m "Backtest results $(date -u +%FT%TZ)" || echo "nothing to commit"
+          git push
