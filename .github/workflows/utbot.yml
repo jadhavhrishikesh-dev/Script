@@ -2,7 +2,7 @@ name: utbot-polymarket-backtest
 on:
   push:
     branches: [utbot-polymarket]
-    paths: ['utbot/**', '.github/workflows/utbot.yml']
+    paths: ['utbot/ut_bot_backtest.py', '.github/workflows/utbot.yml']
   workflow_dispatch:
 permissions:
   contents: write
