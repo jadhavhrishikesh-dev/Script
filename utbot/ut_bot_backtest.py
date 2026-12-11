@@ -21,7 +21,7 @@ PM_DAYS = float(os.getenv("PM_DAYS", "7"))
 BINANCE = "https://data-api.binance.vision/api/v3/klines"
 GAMMA = "https://gamma-api.polymarket.com/events"
 CLOB_HIST = "https://clob.polymarket.com/prices-history"
-TRADES = "https://data-api.polymarket.com/trades"
+PH_V2 = "https://data-api.polymarket.com/v2/prices-history"
 DEBUG, DEBUG_TS = True, None
 S = requests.Session()
 
@@ -126,30 +126,14 @@ def pm_window(ts):
             t0 = int(ts.timestamp())
             if toks:
                 up_tok = toks[outs.index("up")]
-                for params in (dict(startTs=t0 - 300, endTs=t0 + 300, fidelity=1),
-                               dict(interval="max", fidelity=1)):
-                    hr = S.get(CLOB_HIST, params=dict(market=up_tok, **params), timeout=20)
-                    if DEBUG and ts == DEBUG_TS:
-                        log("DEBUG prices-history", params, hr.status_code, hr.text[:400])
-                    h = hr.json().get("history", []) if hr.ok else []
-                    # price in force during the first 30 s of the window
-                    h = [p for p in h if p["t"] <= t0 + 30]
-                    if h:
-                        up_px, src = float(h[-1]["p"]), "clob"; break
-            if up_px is None and m.get("conditionId"):
-                tr = S.get(TRADES, params=dict(market=m["conditionId"], limit=500), timeout=20)
+                # latest Up-token price at or before 10 s into the window (signal is known at t0)
+                hr = S.get(PH_V2, params=dict(token_id=up_tok, as_of=t0 + 10), timeout=20)
                 if DEBUG and ts == DEBUG_TS:
-                    log("DEBUG trades", tr.status_code, tr.text[:600])
-                trades = tr.json() if tr.ok else []
-                # trades in the first 30 s of the window, converted to Up-token price
-                ups = []
-                for t in trades if isinstance(trades, list) else []:
-                    tt = int(t.get("timestamp", 0))
-                    if t0 <= tt <= t0 + 30:
-                        p = float(t["price"])
-                        ups.append(p if str(t.get("outcome", "")).lower() == "up" else 1 - p)
-                if ups:
-                    up_px, src = float(np.median(ups)), "trades"
+                    log("DEBUG v2 prices-history", hr.status_code, hr.text[:400])
+                d = hr.json().get("data") if hr.ok else None
+                row = d[-1] if isinstance(d, list) and d else d
+                if isinstance(row, dict) and row.get("price") is not None and row.get("timestamp", 0) >= t0 - 120:
+                    up_px, src = float(row["price"]), "v2"
             return ts, res, up_px, "ok" + (":" + src if src else "")
         except Exception as e:
             err = repr(e)[:120]

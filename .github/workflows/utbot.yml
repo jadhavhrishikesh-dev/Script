@@ -16,7 +16,7 @@ jobs:
         with: { python-version: '3.11' }
       - name: Backtest
         continue-on-error: true
-        env: { DAYS: '60', PM_DAYS: '7' }
+        env: { DAYS: '60', PM_DAYS: '6.5' }
         run: |
           mkdir -p results/utbot
           pip install pandas numpy requests tabulate > /dev/null
