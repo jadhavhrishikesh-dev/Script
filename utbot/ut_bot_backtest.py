@@ -21,6 +21,8 @@ PM_DAYS = float(os.getenv("PM_DAYS", "7"))
 BINANCE = "https://data-api.binance.vision/api/v3/klines"
 GAMMA = "https://gamma-api.polymarket.com/events"
 CLOB_HIST = "https://clob.polymarket.com/prices-history"
+TRADES = "https://data-api.polymarket.com/trades"
+DEBUG, DEBUG_TS = True, None
 S = requests.Session()
 
 
@@ -115,20 +117,40 @@ def pm_window(ts):
             outs = [x.lower() for x in json.loads(m["outcomes"])]
             px = [float(x) for x in json.loads(m["outcomePrices"])]
             toks = json.loads(m.get("clobTokenIds") or "[]")
+            if DEBUG and ts == DEBUG_TS:
+                log("DEBUG market", {k: m[k] for k in m if k in ("conditionId","clobTokenIds","outcomes","outcomePrices","startDate","endDate","eventStartTime")})
             res = None
             if max(px) >= 0.99:
                 res = 1 if outs[int(np.argmax(px))] == "up" else -1
-            up_px = None
+            up_px, src = None, ""
+            t0 = int(ts.timestamp())
             if toks:
                 up_tok = toks[outs.index("up")]
-                t0 = int(ts.timestamp())
-                h = S.get(CLOB_HIST, params=dict(market=up_tok, startTs=t0 - 60, endTs=t0 + 60,
-                                                 fidelity=1), timeout=20).json().get("history", [])
-                if h:
-                    # last trade at/just before window start, else first after
-                    before = [p for p in h if p["t"] <= t0]
-                    up_px = float((before[-1] if before else h[0])["p"])
-            return ts, res, up_px, "ok"
+                for params in (dict(startTs=t0 - 300, endTs=t0 + 300, fidelity=1),
+                               dict(interval="max", fidelity=1)):
+                    hr = S.get(CLOB_HIST, params=dict(market=up_tok, **params), timeout=20)
+                    if DEBUG and ts == DEBUG_TS:
+                        log("DEBUG prices-history", params, hr.status_code, hr.text[:400])
+                    h = hr.json().get("history", []) if hr.ok else []
+                    # price in force during the first 30 s of the window
+                    h = [p for p in h if p["t"] <= t0 + 30]
+                    if h:
+                        up_px, src = float(h[-1]["p"]), "clob"; break
+            if up_px is None and m.get("conditionId"):
+                tr = S.get(TRADES, params=dict(market=m["conditionId"], limit=500), timeout=20)
+                if DEBUG and ts == DEBUG_TS:
+                    log("DEBUG trades", tr.status_code, tr.text[:600])
+                trades = tr.json() if tr.ok else []
+                # trades in the first 30 s of the window, converted to Up-token price
+                ups = []
+                for t in trades if isinstance(trades, list) else []:
+                    tt = int(t.get("timestamp", 0))
+                    if t0 <= tt <= t0 + 30:
+                        p = float(t["price"])
+                        ups.append(p if str(t.get("outcome", "")).lower() == "up" else 1 - p)
+                if ups:
+                    up_px, src = float(np.median(ups)), "trades"
+            return ts, res, up_px, "ok" + (":" + src if src else "")
         except Exception as e:
             err = repr(e)[:120]
             time.sleep(1 + attempt)
@@ -175,6 +197,8 @@ def main():
     # Real Polymarket truth for the last PM_DAYS
     pm_n = int(PM_DAYS * 288)
     pm_ts = windows[-pm_n:]
+    global DEBUG_TS
+    DEBUG_TS = pm_ts[0]
     log(f"Fetching {len(pm_ts)} Polymarket windows...")
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(pm_window, pm_ts))
