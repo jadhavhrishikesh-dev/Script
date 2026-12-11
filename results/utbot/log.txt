@@ -2,6 +2,10 @@
 1m: 86400 bars 2026-10-12 17:10:00+00:00 -> 2026-12-11 17:09:00+00:00
 windows=17280  base Up rate=48.77%
 Fetching 2016 Polymarket windows...
+DEBUG market {'conditionId': '0x01d93dd984fb5564e6d49388cf0b7d0bc1000000000000000000000000000000', 'endDate': '2026-12-04T17:15:00Z', 'startDate': '2026-12-03T17:10:22Z', 'outcomes': '["Up", "Down"]', 'outcomePrices': '["1", "0"]', 'clobTokenIds': '["836145532480371918298102912291974691072104712509586904143787846593786413056", "836145532480371918298102912291974691072104712509586904143787846593786413057"]', 'eventStartTime': '2026-12-04T17:10:00Z'}
+DEBUG prices-history {'startTs': 1796403900, 'endTs': 1796404500, 'fidelity': 1} 410 {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/prices-order-books"}
+DEBUG prices-history {'interval': 'max', 'fidelity': 1} 410 {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/prices-order-books"}
+DEBUG trades 410 {"error":"Data API v1 has been retired","migration":"https://data-api.polymarket.com/v2/","docs":"https://docs.polymarket.com/api-reference/data-api/overview"}
 PM status counts: {'ok': 2016}
                         strategy  tf key     ha                     truth   bets  win_rate   ci95  z_vs_50  ev_at_0_50  ev_at_0_52
 0              UT fresh Buy/Sell  5m   1  False   Binance proxy, all days   2482     47.18   1.96    -2.81     -0.0282     -0.0482
