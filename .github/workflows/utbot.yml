@@ -1,0 +1,31 @@
+name: utbot-polymarket-backtest
+on:
+  push:
+    branches: [utbot-polymarket]
+    paths: ['utbot/**', '.github/workflows/utbot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Backtest
+        continue-on-error: true
+        env: { DAYS: '60', PM_DAYS: '7' }
+        run: |
+          mkdir -p results/utbot
+          pip install pandas numpy requests tabulate > /dev/null
+          python utbot/ut_bot_backtest.py > results/utbot/log.txt 2>&1
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "backtest-bot"
+          git config user.email "backtest-bot@users.noreply.github.com"
+          git add results/utbot
+          git commit -m "UT Bot results $(date -u +%FT%TZ)" || echo "nothing to commit"
+          git push
